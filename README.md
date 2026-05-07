@@ -257,3 +257,46 @@
 
 </body>
 </html>
+<script>
+    // 1. کۆدێ زێدەکرنا عەترا بۆ سەبەتێ
+    let count = 0;
+    const btns = document.querySelectorAll('.buy-btn');
+    const cartText = document.getElementById('cart-btn');
+
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            count++;
+            cartText.innerText = `🛒 سەبەتە (${count})`;
+            alert('ب سەرکەفتی هاتە زێدەکرن بۆ سەبەتێ! ✅');
+        });
+    });
+
+    // 2. کۆدێ واتساپێ (WhatsApp API)
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // لێرە ژمارا مۆبایلا خۆ بنڤیسە (ب کۆدێ دەولەتێ ڤە، بێ سفر)
+        // بۆ نموونە بۆ عیراقێ: 964750xxxxxxx
+        const myPhoneNumber = "9647501667907"; 
+
+        // وەرگرتنا زانیاریان ژ فۆرمی
+        const name = this.querySelectorAll('input')[0].value;
+        const phone = this.querySelectorAll('input')[1].value;
+        const address = this.querySelectorAll('input')[2].value;
+        const payment = this.querySelector('select').value;
+
+        // دروستکرنا نامێ بۆ واتساپێ
+        const message = `سڵاو ئۆرا پۆرفیۆم، من داواکاریەکا نوو یا هەی:%0A%0A` + 
+                        `👤 ناڤ: ${name}%0A` +
+                        `📞 مۆبایل: ${phone}%0A` +
+                        `📍 ناڤنیشان: ${address}%0A` +
+                        `💳 شێوازێ پارەدانێ: ${payment}%0A` +
+                        `🛍️ ژمارا عەتران: ${count}`;
+
+        // ڤەکرنا لینکێ واتساپێ
+        const whatsappURL = `https://api.whatsapp.com/send?phone=${myPhoneNumber}&text=${message}`;
+        
+        window.open(whatsappURL, '_blank');
+    });
+</body>
+</html>
